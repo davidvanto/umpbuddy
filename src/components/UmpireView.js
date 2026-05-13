@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { supabase } from '../supabaseClient';
 import { updateGame, upsertInningScore, logEvent, getInningScores } from '../gameEngine';
 
 function Toast({ message, onDone }) {
