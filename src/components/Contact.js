@@ -11,10 +11,9 @@ export default function Contact({ navigate }) {
       alert('Please fill out all fields.');
       return;
     }
-    // For now, opens mail client — we'll wire up a real form later
     const subject = encodeURIComponent('UmpBuddy Feedback');
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:hello@umpbuddy.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:davidvanto@gmail.com?subject=${subject}&body=${body}`;
     setSent(true);
   };
 

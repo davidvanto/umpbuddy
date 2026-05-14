@@ -29,13 +29,23 @@ function InstallButton() {
 
   if (deferredPrompt) return (
     <button className="btn btn-secondary" onClick={handleInstall}>
-      📲 Add to Home Screen
+      📲 Install UmpBuddy
     </button>
   );
 
   return (
-    <div style={{ fontSize: 12, color: 'var(--gray)', textAlign: 'center', lineHeight: 1.6 }}>
-      On your phone? Tap <strong style={{ color: 'var(--white)' }}>Share</strong> then <strong style={{ color: 'var(--white)' }}>"Add to Home Screen"</strong> to install the app.
+    <div style={{
+      background: 'var(--surface)',
+      border: '2px solid var(--border)',
+      borderRadius: 'var(--radius)',
+      padding: '14px 16px',
+      fontSize: 13,
+      color: 'var(--gray)',
+      lineHeight: 1.7,
+      textAlign: 'center'
+    }}>
+      📲 <strong style={{ color: 'var(--white)' }}>Install on iPhone:</strong> Tap <strong style={{ color: 'var(--white)' }}>Share</strong> → <strong style={{ color: 'var(--white)' }}>"Add to Home Screen"</strong><br />
+      📲 <strong style={{ color: 'var(--white)' }}>Install on Android:</strong> Tap the menu → <strong style={{ color: 'var(--white)' }}>"Add to Home Screen"</strong>
     </div>
   );
 }
@@ -98,7 +108,7 @@ export default function Landing({ navigate }) {
             { icon: '📡', title: 'Live Updates', desc: 'Scores update in real time for everyone' },
             { icon: '🔑', title: 'Game Code', desc: 'Join any game instantly — no account needed' },
             { icon: '⚙️', title: 'Fully Custom', desc: 'Set your own innings, mercy rules & more' },
-            { icon: '📱', title: 'Installable', desc: 'Add to your home screen like a real app' },
+            { icon: '📱', title: 'Installable', desc: 'Add to your home screen and launch it just like any other app.' },
           ].map(f => (
             <div key={f.title} style={{
               background: 'var(--surface)',

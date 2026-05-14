@@ -181,7 +181,32 @@ export default function UmpireView({ game: initialGame, navigate }) {
     else await applyAndSave(updates);
   };
 
-  const handleNextBatter = async () => {
+  const handleBaseHit = async () => {
+    saveSnapshot();
+    // Advance runners — single: everyone moves up one base
+    let { base_1, base_2, base_3, home_score, away_score, inning_run_count } = game;
+    const battingTeam = game.is_top_inning ? 'away' : 'home';
+    // Runner on 3rd scores
+    if (base_3) {
+      if (battingTeam === 'home') {
+        home_score++;
+        await upsertInningScore(game.id, game.current_inning, 'home', (inningScores[game.current_inning]?.home || 0) + 1);
+      } else {
+        away_score++;
+        await upsertInningScore(game.id, game.current_inning, 'away', (inningScores[game.current_inning]?.away || 0) + 1);
+      }
+      inning_run_count++;
+    }
+    base_3 = base_2;
+    base_2 = base_1;
+    base_1 = true;
+    showToast('Base Hit! 🏃');
+    await logEvent(game.id, 'hit', 'Base hit', game.current_inning, game.is_top_inning);
+    const g = { ...game, base_1, base_2, base_3, home_score, away_score, inning_run_count, balls: 0, strikes: 0 };
+    if (checkGameMercy(g)) { await applyAndSave(endGame(g)); showToast('Game Mercy Rule 🏆'); }
+    else if (checkMercyInning(g)) { await applyAndSave(endHalfInning(g)); showToast('Inning Mercy Rule!'); }
+    else await applyAndSave({ base_1, base_2, base_3, home_score, away_score, inning_run_count, balls: 0, strikes: 0 });
+  };
     saveSnapshot();
     await applyAndSave({ balls: 0, strikes: 0 });
   };
@@ -361,6 +386,10 @@ export default function UmpireView({ game: initialGame, navigate }) {
           <button className="action-btn action-next" onClick={handleNextBatter}>
             NEXT
             <span className="action-sub">Next batter</span>
+          </button>
+          <button className="action-btn action-run" style={{ background: '#0a2200', color: '#8bc34a', borderColor: '#2a4a0a' }} onClick={handleBaseHit}>
+            HIT
+            <span className="action-sub">Base hit</span>
           </button>
           <button className="action-btn action-undo" onClick={handleUndo}>
             UNDO
