@@ -495,16 +495,15 @@ input:checked + .toggle-slider:before { background: var(--green); transform: tra
 
 .bases-diamond {
   position: relative;
-  width: 100px;
-  height: 100px;
+  width: 120px;
+  height: 120px;
   margin: 0 auto;
 }
 
 .base {
   position: absolute;
-  width: 28px;
-  height: 28px;
-  transform: rotate(45deg);
+  width: 26px;
+  height: 26px;
   border: 2px solid var(--border);
   background: var(--surface2);
   cursor: pointer;
@@ -514,10 +513,10 @@ input:checked + .toggle-slider:before { background: var(--green); transform: tra
 .base.occupied { background: var(--yellow); border-color: var(--yellow); }
 .base.readonly { cursor: default; }
 
-.base-2nd { top: 0; left: 50%; transform: translateX(-50%) rotate(45deg); }
-.base-3rd { bottom: 20px; left: 4px; }
-.base-1st { bottom: 20px; right: 4px; }
-.base-home { bottom: 0; left: 50%; transform: translateX(-50%) rotate(45deg); background: var(--surface2); border-color: var(--border); }
+.base-2nd { top: 4px; left: 50%; transform: translateX(-50%) rotate(45deg); }
+.base-3rd { top: 50%; left: 4px; transform: translateY(-50%) rotate(45deg); }
+.base-1st { top: 50%; right: 4px; transform: translateY(-50%) rotate(45deg); }
+.base-home { bottom: 4px; left: 50%; transform: translateX(-50%) rotate(45deg); background: var(--surface2); border-color: var(--green); }
 
 /* ── Timer ── */
 .timer-bar {
