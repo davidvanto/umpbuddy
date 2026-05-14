@@ -207,6 +207,8 @@ export default function UmpireView({ game: initialGame, navigate }) {
     else if (checkMercyInning(g)) { await applyAndSave(endHalfInning(g)); showToast('Inning Mercy Rule!'); }
     else await applyAndSave({ base_1, base_2, base_3, home_score, away_score, inning_run_count, balls: 0, strikes: 0 });
   };
+
+  const handleNextBatter = async () => {
     saveSnapshot();
     await applyAndSave({ balls: 0, strikes: 0 });
   };
